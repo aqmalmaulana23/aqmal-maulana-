@@ -92,4 +92,66 @@
       position:absolute;
     }
 
-    .message
+    .message{
+      margin-top:25px;
+      font-size:22px;
+      color:#cc0000;
+      font-weight:bold;
+      display:none;
+      animation: fadeIn 1s;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+      }
+      to{
+        opacity:1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="sticker">⚽🔥</div>
+
+    <h1>Ajakan Main Futsal</h1>
+
+    <p>Mau pergi main futsal bareng saya?</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Iya</button>
+      <button id="noBtn">Tidak</button>
+    </div>
+
+    <div class="message" id="message">
+      YEAYYY 🔥⚽<br>
+      Mantap! Kita bakal seru-seruan main futsal bersama! 😎
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    noBtn.addEventListener("mouseover", () => {
+      const maxX = window.innerWidth - 120;
+      const maxY = window.innerHeight - 70;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
